@@ -38,3 +38,16 @@
   border-bottom: 2px solid var(--bb-box-border);
   text-align: left;
 }
+
+/* A diagram keeps its size. A wide one scrolls inside its own box. */
+.mermaid-box {
+  margin: 1.2em 0;
+  overflow-x: auto;
+  background: var(--bg);
+  print-color-adjust: exact;
+}
+
+.mermaid-box svg {
+  display: block;
+  margin: 0 auto;
+}

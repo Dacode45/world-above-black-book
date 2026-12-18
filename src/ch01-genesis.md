@@ -21,19 +21,16 @@ The instructions for agents (`AGENTS.md`) name three families of coding agent: C
 
 The work moved in one loop:
 
-```text
- +-----------------+     +-----------------+     +----------------------+
- | Owner plays on  |---->| Note becomes an |---->| Agent works in its   |
- | a phone, writes |     | issue with a    |     | own pair of          |
- | a note          |     | "Done when" list|     | worktrees            |
- +-----------------+     +-----------------+     +----------+-----------+
-          ^                                                 |
-          |                                                 v
- +--------+--------+     +-----------------+     +----------------------+
- | New build and   |<----| Land: rebase,   |<----| Second agent on a    |
- | review videos   |     | run the gate,   |     | different model      |
- |                 |     | push            |     | reviews the diff     |
- +-----------------+     +-----------------+     +----------------------+
+```mermaid
+flowchart TD
+  accTitle: The work loop
+  note["Owner plays on a phone,<br/>writes a note"]
+  issue["Note becomes an issue<br/>with a 'Done when' list"]
+  work["Agent works in its own<br/>pair of worktrees"]
+  review["Second agent on a different<br/>model reviews the diff"]
+  land["Land: rebase, run the gate, push"]
+  build["New build and review videos"]
+  note --> issue --> work --> review --> land --> build --> note
 ```
 
 Two habits from this loop matter for the rest of the book:

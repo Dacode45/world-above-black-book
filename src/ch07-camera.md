@@ -19,9 +19,11 @@ The core reads the stick against a `ControlBasis`, not always against the live c
 3. When the stick drops below 0.18, the heading unlocks at once.
 4. On the ground, a stick turn of 42° or more takes the camera's new heading. This does not happen in the air or during a committed move.
 
-```text
-  hold the stick  -->  the camera turns a corner  -->  Vera keeps her line
-  let go, or turn the stick 42 degrees  -->  the camera's heading applies
+```mermaid
+flowchart TD
+  accTitle: When Vera keeps her line and when the camera's heading applies
+  hold["hold the stick"] --> corner["the camera<br/>turns a corner"] --> keep["Vera keeps<br/>her line"]
+  release["let go, or turn the<br/>stick 42 degrees"] --> applies["the camera's<br/>heading applies"]
 ```
 
 Ring lanes and curved half pipes are exceptions. The path itself turns there, so they always use the live heading.

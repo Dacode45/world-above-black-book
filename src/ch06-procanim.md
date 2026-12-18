@@ -6,28 +6,34 @@ Vera's moves use no recorded animation clips. `scripts/core/procAnim.ts`, about 
 
 `ProcBody` poses a fixed tree of 19 joints in character space: +X right, +Y up, -Z forward. The values below are `JOINT_REST_POS` in metres. The drawing shows x and y only.
 
-```text
-                            [6 Head]         (0, 1.625)
-                               |
-                            [5 Neck]         (0, 1.551)
-                               |
-    [11]-----[9]-----[7]---[4 Chest]---[8]-----[10]-----[12]
-   WristL   ElbowL  ShldL  (0, 1.380) ShldR   ElbowR   WristR
-   -0.621   -0.392  -0.126     |      +0.126  +0.392   +0.621
-                               |      (these six: y = 1.492)
-                            [3 SpineUpper]   (0, 1.295)
-                               |
-                            [2 SpineMiddle]  (0, 1.209)
-                               |
-                            [1 SpineLower]   (0, 1.124)
-                               |
-                            [0 Pelvis]       (0, 1.098)
-                             /   \
-     (-0.096, 1.076)  [13 HipL] [14 HipR]    (+0.096, 1.076)
-                          |         |
-     (-0.096, 0.622) [15 KneeL] [16 KneeR]   (+0.096, 0.622)
-                          |         |
-     (-0.096, 0.135) [17 AnkleL] [18 AnkleR] (+0.096, 0.135)
+```mermaid
+flowchart TD
+  accTitle: The 19 joints and their rest positions, x and y in metres
+  head["6 Head<br/>x 0<br/>y 1.625"]
+  neck["5 Neck<br/>x 0<br/>y 1.551"]
+  chest["4 Chest<br/>x 0<br/>y 1.380"]
+  shldL["7 ShldL<br/>x -0.126<br/>y 1.492"]
+  elbowL["9 ElbowL<br/>x -0.392<br/>y 1.492"]
+  wristL["11 WristL<br/>x -0.621<br/>y 1.492"]
+  upper["3 SpineUpper<br/>x 0<br/>y 1.295"]
+  middle["2 SpineMiddle<br/>x 0<br/>y 1.209"]
+  lower["1 SpineLower<br/>x 0<br/>y 1.124"]
+  shldR["8 ShldR<br/>x +0.126<br/>y 1.492"]
+  elbowR["10 ElbowR<br/>x +0.392<br/>y 1.492"]
+  wristR["12 WristR<br/>x +0.621<br/>y 1.492"]
+  pelvis["0 Pelvis<br/>x 0<br/>y 1.098"]
+  hipL["13 HipL<br/>x -0.096<br/>y 1.076"]
+  kneeL["15 KneeL<br/>x -0.096<br/>y 0.622"]
+  ankleL["17 AnkleL<br/>x -0.096<br/>y 0.135"]
+  hipR["14 HipR<br/>x +0.096<br/>y 1.076"]
+  kneeR["16 KneeR<br/>x +0.096<br/>y 0.622"]
+  ankleR["18 AnkleR<br/>x +0.096<br/>y 0.135"]
+  head --- neck --- chest
+  chest --- shldL --- elbowL --- wristL
+  chest --- upper --- middle --- lower --- pelvis
+  chest --- shldR --- elbowR --- wristR
+  pelvis --- hipL --- kneeL --- ankleL
+  pelvis --- hipR --- kneeR --- ankleR
 ```
 
 The arm joints sit 0.022 m behind the spine, and the leg joints sit 0.015 m in front of it. The code derives the limb lengths from this table:

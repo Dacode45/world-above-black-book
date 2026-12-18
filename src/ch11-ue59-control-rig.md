@@ -6,27 +6,14 @@ This chapter proposes an Unreal Engine 5.9 version. As in Chapter 10, names that
 
 ## 11.1 Three Layers
 
-```text
-  Mover state + predicted path + ledge, wall and pipe frames
-                            |
-                            v
-  +------------------------------------------------------+
-  | 1. BASE POSE                                         |
-  |    ported ProcBody, or Motion Matching, or both      |
-  |    Inertialization smooths the change between poses  |
-  +------------------------------------------------------+
-                            |
-                            v
-  +------------------------------------------------------+
-  | 2. CONTACT (Control Rig)                             |
-  |    feet on the ground, hands on ledges and pipes     |
-  +------------------------------------------------------+
-                            |
-                            v
-  +------------------------------------------------------+
-  | 3. WEIGHT (Control Rig Physics, optional)            |
-  |    scarf, chest and arm follow-through               |
-  +------------------------------------------------------+
+```mermaid
+flowchart TD
+  accTitle: The three animation layers
+  state["Mover state + predicted path +<br/>ledge, wall and pipe frames"]
+  base["1. BASE POSE<br/>ported ProcBody, or Motion<br/>Matching, or both<br/>Inertialization smooths the<br/>change between poses"]
+  contact["2. CONTACT (Control Rig)<br/>feet on the ground, hands<br/>on ledges and pipes"]
+  weight["3. WEIGHT (Control Rig<br/>Physics, optional)<br/>scarf, chest and arm<br/>follow-through"]
+  state --> base --> contact --> weight
 ```
 
 Each layer must work when the layer after it is off. This lets a test show which layer caused a bad pose.

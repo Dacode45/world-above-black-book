@@ -13,6 +13,7 @@ create-missing = false
 default-theme = "coal"
 preferred-dark-theme = "coal"
 additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid.js"]
 site-url = "/world-above-black-book/"
 git-repository-url = "https://github.com/Dacode45/world-above-black-book"
 fold.enable = true

@@ -10,21 +10,22 @@ On 3 December the game stopped building after a pull into Horizon Studio. One sc
 
 Studio processes an uploaded file in stages. Until that ends, a script that names the file does not build. So the team set a rule: a missing model may cost the game one look, but never the game.
 
-```text
-  scripts/look/CourseLook.ts     Chapter 2's baked course
-  scripts/look/VeraLook.ts       Vera's 19 porcelain parts
-  scripts/look/ArtLook.ts        Level 1's art, boss and props
-  scripts/look/KiteLook.ts       the Kite drone
-  scripts/look/WingLook.ts       Chapter 3's rooms
-  + WingVistaLook, MistLook, SoundLook, VoiceLook
-            |
-            |  each one stores its asset list when it starts
-            v
-  scripts/host/lookRegistry.ts   holds types and one shared object
-            ^
-            |  the host waits up to 60 frames for the course and Vera
-            |
-  scripts/WorldAboveHost.ts      names no model file
+```mermaid
+flowchart TD
+  accTitle: How model files stay out of the host
+  subgraph looks["scripts/look/"]
+    course["CourseLook.ts<br/>Chapter 2's<br/>baked course"]
+    vera["VeraLook.ts<br/>Vera's 19<br/>porcelain parts"]
+    art["ArtLook.ts<br/>Level 1's art,<br/>boss and props"]
+    kite["KiteLook.ts<br/>the Kite drone"]
+    wing["WingLook.ts<br/>Chapter 3's rooms"]
+    more["WingVistaLook,<br/>MistLook, SoundLook,<br/>VoiceLook"]
+    course ~~~ vera ~~~ art ~~~ kite ~~~ wing ~~~ more
+  end
+  registry["scripts/host/lookRegistry.ts<br/>holds types and one shared object"]
+  host["scripts/<br/>WorldAboveHost.ts<br/>names no model file"]
+  looks -->|each one stores its<br/>asset list when<br/>it starts| registry
+  host -->|waits up to<br/>60 frames for the<br/>course and Vera| registry
 ```
 
 The nine look components are the only scripts that name model, sound and voice files. If one fails to build, the others still work. The host then draws that part from cubes, spheres and cylinders, or leaves it out: without `SoundLook` the game is silent, and without `VoiceLook` the lines appear as subtitles only.
@@ -57,9 +58,11 @@ Each frame, `tick()` adds the frame time to an accumulator and calls `stepCore()
 
 One call of `stepCore()` does this, in order:
 
-```text
-  camera basis -> input -> body.step() -> camera -> pose -> magnet lines
-               -> sound events
+```mermaid
+flowchart TD
+  accTitle: The order of work in one call of stepCore
+  basis["camera basis"] --> input["input"] --> body["body.step()"] --> camera["camera"]
+  camera --> pose["pose"] --> magnet["magnet lines"] --> sound["sound events"]
 ```
 
 There are two clocks. Inside `body.step()`, `movement.ts` runs its own accumulator at 1/120 s, so it normally takes two physics steps per call. The camera and the pose run once. This works, but two accumulators in a row are harder to reason about than one.

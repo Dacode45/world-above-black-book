@@ -6,37 +6,37 @@ There is one copy of that simulation, in `scripts/core/` of the Horizon reposito
 
 ## 2.1 System Diagram
 
-```text
-+==========================================================================+
-|  world-above-horizon   (the game)                                        |
-|                                                                          |
-|  +--------------------------------------------------------------------+  |
-|  | SHARED CORE   scripts/core/   72 files, 44,432 lines               |  |
-|  | movement, animation, camera, levels, scenes, bots                  |  |
-|  +---------------------------------+----------------------------------+  |
-|                                    | imported by                         |
-|  +---------------------------------v----------------------------------+  |
-|  | HORIZON HOST   68 files, 12,817 lines                              |  |
-|  | WorldAboveHost.ts, host/ (HUD, sound, effects), look/ (models)     |  |
-|  +---------------------------------+----------------------------------+  |
-|                                    | calls the 'meta/worlds' API         |
-+====================================|=====================================+
-               +---------------------+---------------------+
-               v                                           v
-   +-----------------------+               +-------------------------------+
-   | Meta Horizon          |               | BRIDGE   src/bridge/          |
-   | on the player's phone |               | the same scripts in a browser |
-   +-----------------------+               | or in Node.js                 |
-                                           +-------------------------------+
+```mermaid
+flowchart TD
+  accTitle: The game's repository and where it runs
+  subgraph horizon["world-above-horizon (the game)"]
+    core["SHARED CORE: scripts/core/<br/>72 files, 44,432 lines<br/>movement, animation, camera,<br/>levels, scenes, bots"]
+    host["HORIZON HOST<br/>68 files, 12,817 lines<br/>WorldAboveHost.ts,<br/>host/ (HUD, sound, effects),<br/>look/ (models)"]
+    core -->|imported by| host
+  end
+  phone["Meta Horizon<br/>on the player's<br/>phone"]
+  bridge["BRIDGE: src/bridge/<br/>the same scripts in a<br/>browser or in Node.js"]
+  host -->|calls the<br/>'meta/worlds' API| phone
+  host -->|calls the<br/>'meta/worlds' API| bridge
+```
 
-+==========================================================================+
-|  world-above-3js   (the shell; reads the checkout above)                 |
-|                                                                          |
-|  index.html  bridge        runs host + core        12 files   3,407      |
-|  old.html    old app       runs core only          16 files  13,153      |
-|  sim.html    simulator     runs core only           7 files   3,493      |
-|  scripts/    checks, asset bake, videos           173 files  38,703      |
-+==========================================================================+
+```mermaid
+flowchart LR
+  accTitle: The shell's repository and what it runs
+  subgraph shell["world-above-3js (the shell)"]
+    index["index.html: bridge<br/>12 files<br/>3,407 lines"]
+    old["old.html: old app<br/>16 files<br/>13,153 lines"]
+    sim["sim.html: simulator<br/>7 files<br/>3,493 lines"]
+    tools["scripts/: checks,<br/>asset bake, videos<br/>173 files<br/>38,703 lines"]
+  end
+  subgraph checkout["world-above-horizon<br/>(the checkout above)"]
+    host["host"]
+    core["core"]
+  end
+  index -->|runs| host
+  index -->|runs| core
+  old -->|runs| core
+  sim -->|runs| core
 ```
 
 ## 2.2 The Front Ends

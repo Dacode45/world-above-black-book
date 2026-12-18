@@ -6,22 +6,28 @@
 
 `BodyController.step(frameDt, input)` limits the frame time to 0.05 s. It then runs steps of **`FIXED_DT = 1/120` s**, with at most 6 steps per call. It drops any time left over at that cap. A button press counts only in the first step of a frame, so one press cannot fire twice. Two things change the pace: kicking back a boss bolt freezes a few steps, and a slow-motion zone passes a smaller time step.
 
-```text
-  stepFixed(dt)
-    |
-    +--> 1. Step the cutscene; it can replace the input or take the tick
-    +--> 2. Do a pending respawn
-    +--> 3. Count down the timers
-    +--> 4. Read Crouch, and split Magnet into a tap or a hold
-    +--> 5. Step the course actors: foes, cubes, pads, gate, boss bolts
-    +--> 6. Run the attack or land a punch, then buffer Jump
-    +--> 7. Dispatch to ONE movement system:
-    |         boss chase  ->  stepChase
-    |         planet run  ->  stepPlanet
-    |         otherwise   ->  switch (verb)
-    +--> 8. Run what can catch any verb: lasso, pads, planet capture
-    +--> 9. Derive pipeMode, yawRate, ground distance and crouchRatio
-    +--> 10. Update checkpoints, the finish and the fall plane
+```mermaid
+flowchart TD
+  accTitle: The ten steps of stepFixed
+  start(["stepFixed(dt)"])
+  s1["1. Step the cutscene; it can replace<br/>the input or take the tick"]
+  s2["2. Do a pending respawn"]
+  s3["3. Count down the timers"]
+  s4["4. Read Crouch, and split Magnet<br/>into a tap or a hold"]
+  s5["5. Step the course actors:<br/>foes, cubes, pads, gate,<br/>boss bolts"]
+  s6["6. Run the attack or land a punch,<br/>then buffer Jump"]
+  s7{{"7. Dispatch to ONE<br/>movement system"}}
+  chase["stepChase"]
+  planet["stepPlanet"]
+  verb["switch (verb)"]
+  s8["8. Run what can catch any verb:<br/>lasso, pads, planet capture"]
+  s9["9. Derive pipeMode, yawRate,<br/>ground distance and crouchRatio"]
+  s10["10. Update checkpoints, the finish<br/>and the fall plane"]
+  start --> s1 --> s2 --> s3 --> s4 --> s5 --> s6 --> s7
+  s7 -->|boss chase| chase --> s8
+  s7 -->|planet run| planet --> s8
+  s7 -->|otherwise| verb --> s8
+  s8 --> s9 --> s10
 ```
 
 ## 5.2 The Verb Table

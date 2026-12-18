@@ -10,23 +10,20 @@ Two sets of names appear below. Names from the engine are in the 5.9 API referen
 
 `BodyController` keeps every verb, timer and level interaction in one file of about 10,300 lines (Chapter 5). Mover splits that work into parts:
 
-```text
-  player or bot input
-          |
-          v
-  ProduceInput() -----------> input command for this step
-          |
-          v
-  transitions --------------> choose the one active movement mode
-          |
-          v
-  mode + layered moves -----> proposed move (mixed by FMovementMixer)
-          |
-          v
-  mode SimulationTick() ----> moves the capsule, writes the sync state
-          |
-          v
-  animation and camera read the result
+```mermaid
+flowchart TD
+  accTitle: One Mover step, from input to result
+  player["player or bot input"]
+  produce["ProduceInput()"]
+  transitions["transitions"]
+  mode["mode + layered moves"]
+  tick["mode SimulationTick()"]
+  read["animation and camera<br/>read the result"]
+  player --> produce
+  produce -->|input command for this step| transitions
+  transitions -->|choose the one active<br/>movement mode| mode
+  mode -->|"proposed move<br/>(mixed by FMovementMixer)"| tick
+  tick -->|moves the capsule,<br/>writes the sync state| read
 ```
 
 | Engine type | Job |
